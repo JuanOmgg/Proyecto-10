@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tabs Bonitas</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #eaeaea;
+        font-family: Arial, sans-serif;
+    }
+
+    /* Contenedor principal */
+    .tabs-container {
+        width: 500px;
+        background: white;
+        border: 3px solid black;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Contenedor de las pestañas */
+    .tabs {
+        display: flex;
+        gap: 10px;
+    }
+
+    .tab {
+        flex: 1;
+        padding: 10px;
+        background: #f4f4f4;
+        border: 2px solid black;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    /* Pestaña activa */
+    .tab.active {
+        background: black;
+        color: white;
+        transform: scale(1.05);
+    }
+
+    /* Contenido */
+    .content {
+        margin-top: 20px;
+        padding: 15px;
+        background: white;
+        border: 2px solid black;
+        border-radius: 8px;
+        min-height: 120px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.3s, transform 0.3s;
+        display: none;
+    }
+
+    .content.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0px);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="tabs-container">
+
+    <div class="tabs">
+        <div class="tab active" data-tab="1">Inicio</div>
+        <div class="tab" data-tab="2">Perfil</div>
+        <div class="tab" data-tab="3">Configuración</div>
+        <div class="tab" data-tab="4">Ayuda</div>
+    </div>
+
+    <div class="content active" id="tab-1">
+        <h3>Bienvenido</h3>
+        <p>Esta es la pestaña de inicio. Aquí puedes ver información general.</p>
+    </div>
+
+    <div class="content" id="tab-2">
+        <h3>Perfil</h3>
+        <p>Aquí puedes editar los detalles de tu perfil.</p>
+    </div>
+
+    <div class="content" id="tab-3">
+        <h3>Configuración</h3>
+        <p>Modifica las preferencias de la aplicación desde aquí.</p>
+    </div>
+
+    <div class="content" id="tab-4">
+        <h3>Ayuda</h3>
+        <p>Encuentra soluciones y asistencia en esta sección.</p>
+    </div>
+
+</div>
+
+<script>
+    const tabs = document.querySelectorAll(".tab");
+    const contents = document.querySelectorAll(".content");
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+
+            // quitar active de todas las pestañas
+            tabs.forEach(t => t.classList.remove("active"));
+
+            // ocultar todo el contenido
+            contents.forEach(c => c.classList.remove("active"));
+
+            // activar la pestaña seleccionada
+            tab.classList.add("active");
+
+            // mostrar el contenido correspondiente
+            const id = tab.getAttribute("data-tab");
+            document.getElementById("tab-" + id).classList.add("active");
+        });
+    });
+</script>
+
+</body>
+</html>
